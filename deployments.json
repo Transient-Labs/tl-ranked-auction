@@ -41,22 +41,47 @@
     },
     {
         "name": "deekay-test-5",
-        "address": "",
+        "address": "0xa98D2289f565Bf1fF55266cBD2C197879c26AF58",
         "chain": "sepolia"
     },
     {
-        "name": "deekay-test-6",
-        "address": "",
-        "chain": "sepolia"
+        "name": "deekay-1",
+        "address": "0xb6226A1BB7ae728Bcbf881123d0C79c4fC7d10ca",
+        "chain": "mainnet"
     },
     {
-        "name": "deekay-test-7",
-        "address": "",
-        "chain": "sepolia"
+        "name": "deekay-2",
+        "address": "0x9cC804aB7a9cE062181E026b547b99B3135Be005",
+        "chain": "mainnet"
     },
     {
-        "name": "deekay-test-8",
-        "address": "",
-        "chain": "sepolia"
+        "name": "deekay-3",
+        "address": "0xCc063eBeB8cBd571709F7440b8bAb202dD5e3486",
+        "chain": "mainnet"
+    },
+    {
+        "name": "deekay-4",
+        "address": "0x7aaFa83dcd737342e9D023bBfDD6dB7C0670e82f",
+        "chain": "mainnet"
+    },
+    {
+        "name": "deekay-5",
+        "address": "0x0eB985D16F58112D47926042218Eb0C2AC2C524d",
+        "chain": "mainnet"
+    },
+    {
+        "name": "deekay-6",
+        "address": "0x0176c884f7aBa2Cc450622A78a28e7c3fb9c0E07",
+        "chain": "mainnet"
+    },
+    {
+        "name": "deekay-7",
+        "address": "0x8273C4423445FD35B2BF15d284dBb92a488B071B",
+        "chain": "mainnet"
+    },
+    {
+        "name": "deekay-8",
+        "address": "0x2e9FcDf36152B4f87C0476A2121B8Ea41a95b4cd",
+        "chain": "mainnet"
     }
 ]
