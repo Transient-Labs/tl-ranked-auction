@@ -67,6 +67,31 @@ Withdraw pending proceeds (owner)
 cast send --rpc-url <blockchain> --ledger <auction contract> "withdrawPendingProceeds(uint256,address)" <amount wei> <payout address>
 ```
 
+### Settlement script (batch)
+`script/SettleAuctions.s.sol` settles any number of auctions (ERC-721 or ERC-1155 variant) in one run. It reads state first, so it skips auctions that aren't ready and can be re-run safely.
+
+Leave off `--broadcast` to dry-run against a fork and check the logs first.
+
+Settle + process ranks + claim every bid (anyone can run this)
+```
+forge script script/SettleAuctions.s.sol --sig "run(address[])" "[<auction>,<auction>]" --rpc-url <blockchain> --ledger --sender <address> --slow --broadcast
+```
+
+Only start settling + process ranks
+```
+forge script script/SettleAuctions.s.sol --sig "settle(address[])" "[<auction>,<auction>]" --rpc-url <blockchain> --ledger --sender <address> --slow --broadcast
+```
+
+Only claim unclaimed bids on settled auctions
+```
+forge script script/SettleAuctions.s.sol --sig "claimAll(address[])" "[<auction>,<auction>]" --rpc-url <blockchain> --ledger --sender <address> --slow --broadcast
+```
+
+Withdraw leftover prize tokens + all pending proceeds (owner)
+```
+forge script script/SettleAuctions.s.sol --sig "ownerWithdraw(address[],address,address)" "[<auction>,<auction>]" <token recipient> <payout address> --rpc-url <blockchain> --ledger --sender <owner address> --slow --broadcast
+```
+
 ## Reclaim
 Rescue refund (if auto-refund failed)
 ```
