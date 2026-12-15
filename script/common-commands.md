@@ -6,65 +6,65 @@ Always run `source .env` to ensure variables from your .env file are available i
 
 ## Deploy
 ```
-forge create src/TLRankedAuction.sol:TLRankedAuction --ledger --rpc-url <rpc-url> --broadcast --verify --etherscan-api-key $ETHERSCAN_API_KEY --chain <chain> --constructor-args <owner address> <nft contract> <start bid (wei)> <num tokens>
+forge create src/TLRankedAuction.sol:TLRankedAuction --trezor --rpc-url <rpc-url> --broadcast --verify --etherscan-api-key $ETHERSCAN_API_KEY --chain <chain> --constructor-args <owner address> <nft contract> <start bid (wei)> <num tokens>
 ```
 
 ## Setting up the auction
 Depositing prize tokens
 ```
-cast send --rpc-url <blockchain> --ledger <auction contract> "depositPrizeTokens(address,uint256[])" <token owner> "[<token ids>]"
+cast send --rpc-url <blockchain> --trezor <auction contract> "depositPrizeTokens(address,uint256[])" <token owner> "[<token ids>]"
 ```
 
 Withdrawing prize tokens (if deposited out of order)
 ```
-cast send --rpc-url <blockchain> --ledger <auction contract> "withdrawPrizeTokens(address,uint256)" <token recipient> <num to withdraw>
+cast send --rpc-url <blockchain> --trezor <auction contract> "withdrawPrizeTokens(address,uint256)" <token recipient> <num to withdraw>
 ```
 
 Setup auction (moves to LIVE)
 ```
-cast send --rpc-url <blockchain> --ledger <auction contract> "setupAuction(uint64,uint64)" <open at timestamp> <duration seconds>
+cast send --rpc-url <blockchain> --trezor <auction contract> "setupAuction(uint64,uint64)" <open at timestamp> <duration seconds>
 ```
 
 Reset auction (only if no bids)
 ```
-cast send --rpc-url <blockchain> --ledger <auction contract> "resetAuction()"
+cast send --rpc-url <blockchain> --trezor <auction contract> "resetAuction()"
 ```
 
 ## Bidding
 Create bid
 ```
-cast send --rpc-url <blockchain> --ledger --value <bid amount wei> <auction contract> "createBid(uint32)" <hint bid id>
+cast send --rpc-url <blockchain> --trezor --value <bid amount wei> <auction contract> "createBid(uint32)" <hint bid id>
 ```
 
 Increase bid
 ```
-cast send --rpc-url <blockchain> --ledger --value <additional wei> <auction contract> "increaseBid(uint32,uint32)" <bid id> <hint bid id>
+cast send --rpc-url <blockchain> --trezor --value <additional wei> <auction contract> "increaseBid(uint32,uint32)" <bid id> <hint bid id>
 ```
 
 ## Settling the auction
 Start settling (after auction end)
 ```
-cast send --rpc-url <blockchain> --ledger <auction contract> "startSettlingAuction()"
+cast send --rpc-url <blockchain> --trezor <auction contract> "startSettlingAuction()"
 ```
 
 Process ranks (batch)
 ```
-cast send --rpc-url <blockchain> --ledger <auction contract> "processRanks(uint32)" <num to process>
+cast send --rpc-url <blockchain> --trezor <auction contract> "processRanks(uint32)" <num to process>
 ```
 
 Claim prize + refund for bid
 ```
-cast send --rpc-url <blockchain> --ledger <auction contract> "claim(uint32)" <bid id>
+cast send --rpc-url <blockchain> --trezor <auction contract> "claim(uint32)" <bid id>
 ```
 
 Withdraw leftover prize tokens (owner)
 ```
-cast send --rpc-url <blockchain> --ledger <auction contract> "withdrawLeftOverPrizeTokens(address,uint256)" <token recipient> <num to process>
+cast send --rpc-url <blockchain> --trezor <auction contract> "withdrawLeftOverPrizeTokens(address,uint256)" <token recipient> <num to process>
 ```
 
 Withdraw pending proceeds (owner)
 ```
-cast send --rpc-url <blockchain> --ledger <auction contract> "withdrawPendingProceeds(uint256,address)" <amount wei> <payout address>
+cast send --rpc-url <blockchain> --trezor <auction contract> "withdrawPendingProceeds(uint256,address)" <amount wei> <payout address>
 ```
 
 ### Settlement script (batch)
@@ -74,33 +74,33 @@ Leave off `--broadcast` to dry-run against a fork and check the logs first.
 
 Settle + process ranks + claim every bid (anyone can run this)
 ```
-forge script script/SettleAuctions.s.sol --sig "run(address[])" "[<auction>,<auction>]" --rpc-url <blockchain> --ledger --sender <address> --slow --broadcast
+forge script script/SettleAuctions.s.sol --sig "run(address[])" "[<auction>,<auction>]" --rpc-url <blockchain> --trezor --sender <address> --slow --broadcast
 ```
 
 Only start settling + process ranks
 ```
-forge script script/SettleAuctions.s.sol --sig "settle(address[])" "[<auction>,<auction>]" --rpc-url <blockchain> --ledger --sender <address> --slow --broadcast
+forge script script/SettleAuctions.s.sol --sig "settle(address[])" "[<auction>,<auction>]" --rpc-url <blockchain> --trezor --sender <address> --slow --broadcast
 ```
 
 Only claim unclaimed bids on settled auctions
 ```
-forge script script/SettleAuctions.s.sol --sig "claimAll(address[])" "[<auction>,<auction>]" --rpc-url <blockchain> --ledger --sender <address> --slow --broadcast
+forge script script/SettleAuctions.s.sol --sig "claimAll(address[])" "[<auction>,<auction>]" --rpc-url <blockchain> --trezor --sender <address> --slow --broadcast
 ```
 
 Withdraw leftover prize tokens + all pending proceeds (owner)
 ```
-forge script script/SettleAuctions.s.sol --sig "ownerWithdraw(address[],address,address)" "[<auction>,<auction>]" <token recipient> <payout address> --rpc-url <blockchain> --ledger --sender <owner address> --slow --broadcast
+forge script script/SettleAuctions.s.sol --sig "ownerWithdraw(address[],address,address)" "[<auction>,<auction>]" <token recipient> <payout address> --rpc-url <blockchain> --trezor --sender <owner address> --slow --broadcast
 ```
 
 ## Reclaim
 Rescue refund (if auto-refund failed)
 ```
-cast send --rpc-url <blockchain> --ledger <auction contract> "rescueRefund(address)" <recipient>
+cast send --rpc-url <blockchain> --trezor <auction contract> "rescueRefund(address)" <recipient>
 ```
 
 Rescue NFT (if transfer failed on claim)
 ```
-cast send --rpc-url <blockchain> --ledger <auction contract> "rescueNft(address,uint256)" <recipient> <token id>
+cast send --rpc-url <blockchain> --trezor <auction contract> "rescueNft(address,uint256)" <recipient> <token id>
 ```
 
 ## Read-only helpers
